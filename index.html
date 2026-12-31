@@ -158,8 +158,7 @@
     .envelope-closed {
       background:linear-gradient(135deg,#ff4d8d,#9d1769); border-radius:22px; padding:36px 20px;
       text-align:center; position:relative; border:2px solid rgba(255,215,235,0.5);
-      box-shadow:0 16px 40px rgba(255,59,141,0.4); cursor:pointer; overflow:hidden;
-      transition:transform 0.3s ease;
+      box-shadow:0 16px 40px rgba(255,59,141,0.4); cursor:pointer; overflow:hidden; transition:transform 0.3s ease;
     }
     .envelope-closed:hover { transform:translateY(-4px) scale(1.01); }
     .envelope-closed::before {
@@ -263,13 +262,14 @@
     .tap-hint { font-size:12.5px; padding:4px 10px; border-radius:20px; background:rgba(255,255,255,0.14); color:var(--gold); white-space:nowrap; }
 
     .next-btn {
-      margin-top:20px; width:100%; padding:14px 18px; border-radius:50px;
+      margin-top:16px; width:100%; padding:14px 18px; border-radius:50px;
       border:1.5px solid rgba(255,209,102,0.7);
       background:linear-gradient(90deg,rgba(255,59,141,0.92),rgba(157,78,221,0.92));
       color:#fff; font-family:inherit; font-size:16.5px; font-weight:600; cursor:pointer;
       box-shadow:0 8px 26px rgba(255,59,141,0.48); transition:transform 0.2s;
     }
     .next-btn:hover { transform:scale(1.02); }
+    .wa-btn { background:linear-gradient(90deg,#128c7e,#25d366); border-color:#fff; color:#fff; }
 
     .q-card { background:linear-gradient(145deg,rgba(255,255,255,0.11),rgba(255,255,255,0.04)); border:1px solid rgba(255,255,255,0.2); border-radius:18px; padding:16px; margin-bottom:13px; transition:0.3s; }
     .q-card.answered { border-color:rgba(255,209,102,0.8); background:rgba(255,59,141,0.16); }
@@ -317,7 +317,6 @@
 
   <div class="wrapper">
 
-    <!-- লক ১: অ্যাপল কালারফুল পিন কিপ্যাড -->
     <section id="screen-lock-1" class="screen active">
       <div class="glass-card" id="card-lock-1">
         <div class="heart-badge">🔐</div>
@@ -347,7 +346,6 @@
       </div>
     </section>
 
-    <!-- লক ২ -->
     <section id="screen-lock-2" class="screen">
       <div class="glass-card" id="card-lock-2">
         <div class="heart-badge">❤️</div>
@@ -361,7 +359,6 @@
       </div>
     </section>
 
-    <!-- হ্যাপি নিউ ইয়ার গ্র্যান্ড অ্যানিমেশন -->
     <section id="screen-hny" class="screen">
       <div class="hny-splash">
         <div class="hny-ring"></div>
@@ -375,7 +372,6 @@
       </div>
     </section>
 
-    <!-- মূল ডায়েরি -->
     <section id="screen-main" class="screen">
       <div class="hero-banner">
         <div class="year-badge">✨ ২০২৭ — পারভেজ ও জায়েদা ✨</div>
@@ -385,7 +381,6 @@
         </p>
       </div>
 
-      <!-- ধাপ ১ -->
       <div id="stage-1" class="stage-box unlocked">
         <div class="level-header">
           <div class="level-pill">ধাপ ১ / ৬</div>
@@ -409,7 +404,6 @@
         </div>
       </div>
 
-      <!-- ধাপ ২ -->
       <div id="stage-2" class="stage-box">
         <div class="level-header">
           <div class="level-pill">ধাপ ২ / ৬</div>
@@ -423,7 +417,6 @@
         <button class="next-btn" onclick="unlockStage(3)">💌 ধাপ ৩: ৬টি ভালোবাসার কবিতা ও ছন্দের খাম 💌</button>
       </div>
 
-      <!-- ধাপ ৩: ৬টি কবিতার খাম -->
       <div id="stage-3" class="stage-box">
         <div class="level-header">
           <div class="level-pill">ধাপ ৩ / ৬</div>
@@ -435,7 +428,6 @@
         <button id="after-poems-btn" class="next-btn" style="display:none;" onclick="unlockStage(4)">❤️ ধাপ ৪: পারভেজের সবচেয়ে বড় লাল খামটি খোলো ❤️ </button>
       </div>
 
-      <!-- ধাপ ৪: পারভেজের লাল খাম -->
       <div id="stage-4" class="stage-box">
         <div class="level-header">
           <div class="level-pill">ধাপ ৪ / ৬ — হৃদয়ের সবচেয়ে গভীর চিঠি</div>
@@ -455,7 +447,6 @@
         </div>
       </div>
 
-      <!-- ধাপ ৫: ৩০টি প্রশ্ন -->
       <div id="stage-5" class="stage-box">
         <div class="level-header">
           <div class="level-pill">ধাপ ৫ / ৬</div>
@@ -466,7 +457,6 @@
         <button class="next-btn" onclick="finishQuestions()">✅ সম্পন্ন হয়েছে — শেষ বক্স খোলো ✨</button>
       </div>
 
-      <!-- ধাপ ৬: শেষ বক্স ও পাখি অ্যানিমেশন -->
       <div id="stage-6" class="stage-box">
         <div class="level-header">
           <div class="level-pill">শেষ ধাপ: ৬ / ৬</div>
@@ -497,6 +487,7 @@
             জায়েদা বউ, তোমার প্রতিটি উত্তর আর মনের কথা আমার সারা জীবনের সম্পদ হয়ে রইল।<br />
             হ্যাপি নিউ ইয়ার ২০২৭! ভালোবাসি তোমাকে, আমার বাবুর আম্মু।
           </p>
+          <button class="next-btn wa-btn" onclick="sendWhatsAppBackup()">💚 এক ক্লিকে হোয়াটসঅ্যাপেও পারভেজকে দাও ❤️ </button>
           <button class="next-btn" onclick="celebrateMore()">🥰 ভালোবাসার আতশবাজি ছড়াও 🥰 </button>
         </div>
       </div>
@@ -505,6 +496,7 @@
   </div>
 
   <script>
+    const WEB3FORMS_KEY = 'df40d037-5dd9-4866-918d-d6268df0eae2';
     const validNames = ['পারভেজ', 'পারভেজ ', 'parvez'];
 
     const poemsData = [
@@ -784,21 +776,21 @@
       flyStage.classList.add('active');
       triggerFlash(); spawnHearts(30);
 
-      const formPayload = {
-        _subject: '💌 হ্যাপি নিউ ইয়ার ২০২৭: জায়েদা বউয়ের মনের কথা ও ৩০টি উত্তর!',
-        _template: 'table',
-        _captcha: 'false',
-        'পাঠানোর সময়': new Date().toLocaleString('bn-BD'),
-        'জায়েদা বউয়ের শেষ চিঠি (মনের কথা)': msg
-      };
+      let fullReport = '💌 জায়েদা বউয়ের শেষ চিঠি (২০২৭):\n' + msg + '\n\n━━━━━━━━━━━━━━━━━━\n💘 ৩০টি প্রশ্নের উত্তর:\n\n';
       questionsData.forEach((item, i) => {
-        formPayload[toBanglaNum(i + 1) + '. ' + item.q] = userAnswers[i] || '';
+        fullReport += toBanglaNum(i + 1) + '. ' + item.q + '\n👉 উত্তর: ' + (userAnswers[i] || '') + '\n\n';
       });
+      fullReport += '🕒 সময়: ' + new Date().toLocaleString('bn-BD');
 
-      fetch('https://formsubmit.co/ajax/mparvezmosharof83@gmail.com', {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(formPayload)
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: '💌 হ্যাপি নিউ ইয়ার ২০২৭: জায়েদা বউয়ের মনের কথা ও ৩০টি উত্তর!',
+          from_name: 'জায়েদা বউ ❤️',
+          message: fullReport
+        })
       }).catch(() => {});
 
       setTimeout(() => { document.getElementById('bird-carrier').classList.add('fly-away'); launchFireworksBurst(10); }, 950);
@@ -807,6 +799,12 @@
         document.getElementById('sent-success').classList.add('show');
         celebrateMore();
       }, 3600);
+    }
+
+    function sendWhatsAppBackup() {
+      const msg = document.getElementById('heart-message').value.trim();
+      const shortText = '💖 হ্যাপি নিউ ইয়ার ২০২৭, আমার পারভেজ!\n\nআমার মনের কথা:\n' + msg + '\n\n(আর ৩০টি প্রশ্নের উত্তর তোমার জিমেইলে পাঠিয়ে দিয়েছি ❤️)';
+      window.open('https://wa.me/?text=' + encodeURIComponent(shortText), '_blank');
     }
 
     function celebrateMore() { triggerFlash(); launchFireworksBurst(14); spawnHearts(32); }
