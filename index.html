@@ -269,7 +269,7 @@
       box-shadow:0 8px 26px rgba(255,59,141,0.48); transition:transform 0.2s;
     }
     .next-btn:hover { transform:scale(1.02); }
-    .wa-btn { background:linear-gradient(90deg,#128c7e,#25d366); border-color:#fff; color:#fff; font-size:17px; box-shadow:0 8px 28px rgba(37,211,102,0.45); }
+    .imo-btn { background:linear-gradient(90deg,#0084ff,#00c6ff); border-color:#fff; color:#fff; font-size:17px; box-shadow:0 8px 28px rgba(0,162,255,0.5); }
 
     .q-card { background:linear-gradient(145deg,rgba(255,255,255,0.11),rgba(255,255,255,0.04)); border:1px solid rgba(255,255,255,0.2); border-radius:18px; padding:16px; margin-bottom:13px; transition:0.3s; }
     .q-card.answered { border-color:rgba(255,209,102,0.8); background:rgba(255,59,141,0.16); }
@@ -485,9 +485,10 @@
           <h2 class="title-script" style="font-size:31px;">পাখিটি তোমার খাম পারভেজের কাছে পৌঁছে দিয়েছে!</h2>
           <p style="font-size:16.5px;line-height:1.9;color:#fff0f6;margin-top:10px;">
             জায়েদা বউ, তোমার প্রতিটি উত্তর আর মনের কথা আমার সারা জীবনের সম্পদ হয়ে রইল।<br />
-            এবার নিচের সবুজ বাটনে চাপ দিয়ে পারভেজের হোয়াটসঅ্যাপেও এক ক্লিকে পাঠিয়ে দাও সোনা!
+            এবার নিচের বাটনে চাপ দিয়ে সরাসরি <strong>ইমো (imo)-তে</strong> পারভেজকে শেয়ার করো সোনা!
           </p>
-          <button class="next-btn wa-btn" onclick="sendWhatsAppBackup()">💚 পারভেজের হোয়াটসঅ্যাপে পাঠিয়ে দাও ❤️ </button>
+          <button class="next-btn imo-btn" onclick="shareToImo()">💙 ইমো (imo)-তে পারভেজকে শেয়ার করো ❤️ </button>
+          <div id="share-status-msg" style="margin-top:12px;font-size:14.5px;color:#ffd166;line-height:1.7;"></div>
           <button class="next-btn" onclick="celebrateMore()">🥰 ভালোবাসার আতশবাজি ছড়াও 🥰 </button>
         </div>
       </div>
@@ -643,7 +644,6 @@
       return String(n).split('').map(c => d[c] || c).join('');
     }
 
-    // ======= গিটহাব থেকে অটোমেটিক গান খুঁজে বের করা =======
     const bgMusic = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-btn');
     const progressPill = document.getElementById('progress-pill');
@@ -823,13 +823,23 @@
       }, 3600);
     }
 
-    function sendWhatsAppBackup() {
+    async function shareToImo() {
       const msg = document.getElementById('heart-message').value.trim();
-      let waText = '💖 হ্যাপি নিউ ইয়ার ২০২৭, আমার পারভেজ!\n\n💌 আমার মনের কথা:\n' + msg + '\n\n💘 প্রথম ৫টি উত্তর:\n';
-      for (let i = 0; i < 5; i++) {
-        waText += toBanglaNum(i + 1) + '. ' + (userAnswers[i] || '') + '\n';
+      let shareText = '💖 হ্যাপি নিউ ইয়ার ২০২৭, আমার পারভেজ!\n\n💌 আমার মনের কথা:\n' + msg + '\n\n💘 আমার ৩০টি উত্তর:\n';
+      questionsData.forEach((item, i) => {
+        shareText += toBanglaNum(i + 1) + '. ' + item.q + ' 👉 ' + (userAnswers[i] || '') + '\n';
+      });
+
+      try { if (navigator.clipboard) await navigator.clipboard.writeText(shareText); } catch (e) {}
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'জায়েদা বউয়ের ভালোবাসার উত্তর (২০২৭)', text: shareText });
+          document.getElementById('share-status-msg').textContent = '✅ শেয়ার করার জন্য ধন্যবাদ সোনা বউ ❤️';
+          return;
+        } catch (err) {}
       }
-      window.open('https://wa.me/?text=' + encodeURIComponent(waText), '_blank');
+      document.getElementById('share-status-msg').textContent = '✅ তোমার সব উত্তর ও চিঠি কপি হয়ে গেছে! এখন ইমো (imo)-তে গিয়ে পারভেজের চ্যাটে পেস্ট (Paste) করে পাঠিয়ে দাও সোনা ❤️';
     }
 
     function celebrateMore() { triggerFlash(); launchFireworksBurst(14); spawnHearts(32); }
