@@ -301,7 +301,10 @@
   <div id="love-flash"></div>
   <canvas id="effects-canvas"></canvas>
 
-  <audio id="bg-music" loop preload="auto"><source src="song.mp3" type="audio/mpeg" /></audio>
+  <audio id="bg-music" loop preload="auto">
+    <source src="Sokhi Tomare Badibo __ সখি তোমারে বাধিবো __ Imran Mahmudul __ TPS Lofi __❤️🌼(MP3_160K).mp3" type="audio/mpeg" />
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
   <div id="progress-pill">❤️ ধাপ: <span id="step-count">১</span> / ৬</div>
   <button id="music-btn" onclick="toggleMusic()">🎵 গান চলছে</button>
 
@@ -650,6 +653,15 @@
     const stepCountEl = document.getElementById('step-count');
     let isPlaying = false;
 
+    function ensureMusicPlays() {
+      if (isPlaying) return;
+      bgMusic.play().then(() => {
+        isPlaying = true; musicBtn.style.display = 'flex'; musicBtn.textContent = '🎵 গান চলছে';
+      }).catch(() => {
+        musicBtn.style.display = 'flex'; musicBtn.textContent = '🔇 গান চালু করো';
+      });
+    }
+
     function triggerFlash() {
       const f = document.getElementById('love-flash');
       f.classList.remove('burst'); void f.offsetWidth; f.classList.add('burst');
@@ -665,8 +677,7 @@
       document.getElementById('err-1').textContent = '';
       if (pinBuffer.length === 4) {
         if (pinBuffer === '2027') {
-          bgMusic.play().then(() => { isPlaying = true; musicBtn.style.display = 'flex'; musicBtn.textContent = '🎵 গান চলছে'; })
-            .catch(() => { musicBtn.style.display = 'flex'; musicBtn.textContent = '🔇 গান চালু করো'; });
+          ensureMusicPlays();
           triggerFlash();
           setTimeout(() => switchScreen('screen-lock-1', 'screen-lock-2'), 260);
         } else {
@@ -684,6 +695,7 @@
       const err = document.getElementById('err-2');
       if (validNames.some(n => n.toLowerCase().normalize('NFC') === raw)) {
         err.textContent = '';
+        ensureMusicPlays();
         triggerFlash();
         switchScreen('screen-lock-2', 'screen-hny');
         launchFireworksBurst(12); spawnHearts(32);
@@ -694,6 +706,7 @@
     }
 
     function enterDiary() {
+      ensureMusicPlays();
       triggerFlash();
       switchScreen('screen-hny', 'screen-main');
       progressPill.style.display = 'flex';
@@ -708,7 +721,7 @@
     function shakeCard(id) { const el = document.getElementById(id); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
     function toggleMusic() {
       if (isPlaying) { bgMusic.pause(); isPlaying = false; musicBtn.textContent = '🔇 গান বন্ধ'; }
-      else { bgMusic.play().catch(()=>{}); isPlaying = true; musicBtn.textContent = '🎵 গান চলছে'; }
+      else { bgMusic.play().then(()=>{ isPlaying = true; musicBtn.textContent = '🎵 গান চলছে'; }).catch(()=>{}); }
     }
 
     function openEnvelope1() {
