@@ -16,8 +16,6 @@
       overflow-x:hidden; position:relative;
     }
     #effects-canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
-
-    /* অরোরা ও রঙিন আলোর অ্যানিমেশন */
     .bg-glow {
       position:fixed; border-radius:50%; filter:blur(95px); opacity:0.42; pointer-events:none; z-index:0;
       animation:auroraMove 11s ease-in-out infinite alternate;
@@ -29,8 +27,6 @@
       0% { transform:translate(0,0) scale(1); filter:blur(95px) hue-rotate(0deg); }
       100% { transform:translate(35px,-30px) scale(1.25); filter:blur(105px) hue-rotate(35deg); }
     }
-
-    /* লাইটিং ফ্ল্যাশ ওভারলে (লাল খাম ও হ্যাপি নিউ ইয়ারের জন্য) */
     #love-flash {
       position:fixed; inset:0; pointer-events:none; z-index:90; opacity:0;
       background:radial-gradient(circle, rgba(255,59,141,0.55), rgba(255,209,102,0.25), transparent 72%);
@@ -82,7 +78,6 @@
     @keyframes shine { to{background-position:250% center;} }
     .subtitle { font-size:15.5px; color:#f3e8ff; line-height:1.8; margin-bottom:18px; }
 
-    /* অ্যাপল স্টাইল পিন কিপ্যাড */
     .pin-dots { display:flex; justify-content:center; gap:16px; margin:16px 0 22px; }
     .pin-dot { width:19px; height:19px; border-radius:50%; border:2px solid rgba(255,255,255,0.6); background:rgba(255,255,255,0.08); transition:0.2s cubic-bezier(0.34,1.56,0.64,1); }
     .pin-dot.filled { background:linear-gradient(135deg,#ff3b8d,#ffd166); border-color:#fff; transform:scale(1.28); box-shadow:0 0 18px rgba(255,59,141,0.95); }
@@ -118,7 +113,6 @@
     .shake { animation:shakeAnim 0.4s ease; }
     @keyframes shakeAnim { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
 
-    /* গ্র্যান্ড হ্যাপি নিউ ইয়ার স্প্ল্যাশ অ্যানিমেশন */
     .hny-splash {
       position:relative; text-align:center; padding:44px 22px; border-radius:30px;
       background:linear-gradient(145deg,rgba(255,59,141,0.32),rgba(157,78,221,0.32));
@@ -161,7 +155,6 @@
     }
     .section-heading { font-size:21px; font-weight:600; color:var(--gold); line-height:1.45; text-shadow:0 2px 12px rgba(255,209,102,0.35); }
 
-    /* খাম ও লাইটিং অ্যানিমেশন */
     .envelope-closed {
       background:linear-gradient(135deg,#ff4d8d,#9d1769); border-radius:22px; padding:36px 20px;
       text-align:center; position:relative; border:2px solid rgba(255,215,235,0.5);
@@ -197,7 +190,6 @@
     .letter-paper p { margin-bottom:14px; }
     .quote-box { padding:13px 16px; border-left:3.5px solid var(--gold); background:rgba(255,209,102,0.1); border-radius:0 12px 12px 0; color:#ffe8a3; margin:15px 0; }
 
-    /* ৬টি কবিতার খাম (ভাসমান অ্যানিমেশনসহ) */
     .env-status {
       text-align:center; font-size:14.5px; color:#ffd166; margin-bottom:15px;
       padding:9px 14px; border-radius:30px; background:rgba(255,209,102,0.12); border:1px solid rgba(255,209,102,0.4);
@@ -223,7 +215,6 @@
     .mini-env-title { font-size:15px; font-weight:600; color:#fff; position:relative; z-index:2; line-height:1.45; }
     .mini-env-badge { font-size:12px; color:var(--gold); margin-top:6px; display:block; }
 
-    /* অ্যানিমেটেড পেপার মডাল */
     #poem-modal {
       position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center;
       padding:18px; background:rgba(8,2,18,0.86); backdrop-filter:blur(14px);
@@ -243,7 +234,6 @@
       background:rgba(255,209,102,0.12); border:1px dashed rgba(255,209,102,0.5); margin-bottom:18px;
     }
 
-    /* পেন্সিল দিয়ে লেখা চিঠি */
     .parvez-paper {
       display:none; background:linear-gradient(165deg,rgba(56,6,34,0.96),rgba(22,4,26,0.98));
       border:2px solid #ff4d6d; border-radius:24px; padding:26px 20px;
@@ -288,7 +278,6 @@
     .q-opt-btn { padding:8px 15px; border-radius:50px; border:1px solid rgba(255,255,255,0.3); background:rgba(15,5,30,0.55); color:#fff; font-family:inherit; font-size:14.2px; cursor:pointer; transition:0.2s; }
     .q-opt-btn.selected { background:linear-gradient(90deg,#ff3b8d,#ffd166); color:#1f0533; font-weight:700; border-color:#fff; box-shadow:0 0 16px rgba(255,209,102,0.65); transform:scale(1.04); }
 
-    /* শেষ বক্স ও পাখি-খাম উড়ে যাওয়া */
     .reply-card { background:linear-gradient(155deg,rgba(44,7,74,0.95),rgba(75,11,47,0.95)); border:2px solid var(--gold); border-radius:26px; padding:26px 20px; box-shadow:0 0 46px rgba(255,59,141,0.5); }
     #flying-stage { display:none; min-height:290px; position:relative; text-align:center; padding:30px 10px; }
     #flying-stage.active { display:flex; flex-direction:column; align-items:center; justify-content:center; }
@@ -516,7 +505,6 @@
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = 'এখানে_তোমার_গুগল_স্ক্রিপ্ট_লিংক_বসাও';
     const validNames = ['পারভেজ', 'পারভেজ ', 'parvez'];
 
     const poemsData = [
@@ -796,19 +784,22 @@
       flyStage.classList.add('active');
       triggerFlash(); spawnHearts(30);
 
-      const payload = {
-        time: new Date().toLocaleString('bn-BD'),
-        answers: questionsData.map((item, i) => ({ q: item.q, a: userAnswers[i] || '' })),
-        finalMessage: msg
+      const formPayload = {
+        _subject: '💌 হ্যাপি নিউ ইয়ার ২০২৭: জায়েদা বউয়ের মনের কথা ও ৩০টি উত্তর!',
+        _template: 'table',
+        _captcha: 'false',
+        'পাঠানোর সময়': new Date().toLocaleString('bn-BD'),
+        'জায়েদা বউয়ের শেষ চিঠি (মনের কথা)': msg
       };
+      questionsData.forEach((item, i) => {
+        formPayload[toBanglaNum(i + 1) + '. ' + item.q] = userAnswers[i] || '';
+      });
 
-      if (GOOGLE_SCRIPT_URL.startsWith('http')) {
-        fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST', mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        }).catch(() => {});
-      }
+      fetch('https://formsubmit.co/ajax/mparvezmosharof83@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(formPayload)
+      }).catch(() => {});
 
       setTimeout(() => { document.getElementById('bird-carrier').classList.add('fly-away'); launchFireworksBurst(10); }, 950);
       setTimeout(() => {
@@ -820,7 +811,6 @@
 
     function celebrateMore() { triggerFlash(); launchFireworksBurst(14); spawnHearts(32); }
 
-    // ======= ক্যানভাস: ঝিকিমিকি তারা, উল্কাপাত, আতশবাজি, ফুল ও স্পর্শ-ঝলকানি =======
     const canvas = document.getElementById('effects-canvas');
     const ctx = canvas.getContext('2d');
     let W, H;
