@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হ্যাপি নিউ ইয়ার ২০২৭ — আমার প্রিয় জায়েদা বউ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --pink:#ff3b8d; --gold:#ffd166; --cyan:#4cc9f0; --purple:#9d4edd; }
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body {
+      font-family:'Hind Siliguri',sans-serif; min-height:100vh; color:#fff;
+      background:radial-gradient(circle at top left,#320757,#130424 48%,#05010e 100%);
+      overflow-x:hidden; position:relative;
+    }
+    #effects-canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+
+    /* অরোরা ও রঙিন আলোর অ্যানিমেশন */
+    .bg-glow {
+      position:fixed; border-radius:50%; filter:blur(95px); opacity:0.42; pointer-events:none; z-index:0;
+      animation:auroraMove 11s ease-in-out infinite alternate;
+    }
+    .g1 { width:340px; height:340px; background:var(--pink); top:-80px; left:-80px; }
+    .g2 { width:370px; height:370px; background:var(--purple); bottom:-100px; right:-80px; animation-delay:3s; }
+    .g3 { width:260px; height:260px; background:var(--cyan); top:42%; left:50%; opacity:0.24; animation-delay:5s; }
+    @keyframes auroraMove {
+      0% { transform:translate(0,0) scale(1); filter:blur(95px) hue-rotate(0deg); }
+      100% { transform:translate(35px,-30px) scale(1.25); filter:blur(105px) hue-rotate(35deg); }
+    }
+
+    /* লাইটিং ফ্ল্যাশ ওভারলে (লাল খাম ও হ্যাপি নিউ ইয়ারের জন্য) */
+    #love-flash {
+      position:fixed; inset:0; pointer-events:none; z-index:90; opacity:0;
+      background:radial-gradient(circle, rgba(255,59,141,0.55), rgba(255,209,102,0.25), transparent 72%);
+    }
+    #love-flash.burst { animation:flashPulse 1.2s ease-out forwards; }
+    @keyframes flashPulse { 0%{opacity:0;transform:scale(0.6);} 30%{opacity:1;transform:scale(1.15);} 100%{opacity:0;transform:scale(1.45);} }
+
+    #music-btn, #progress-pill {
+      position:fixed; top:12px; z-index:60; display:none; align-items:center; gap:6px;
+      padding:7px 14px; border-radius:50px; background:rgba(18,6,34,0.86);
+      backdrop-filter:blur(12px); font-family:inherit; font-size:13px; box-shadow:0 4px 18px rgba(0,0,0,0.45);
+    }
+    #music-btn { right:12px; color:#fff; cursor:pointer; border:1px solid rgba(255,59,141,0.55); animation:softGlow 2.5s infinite alternate; }
+    #progress-pill { left:12px; color:var(--gold); border:1px solid rgba(255,209,102,0.5); }
+    @keyframes softGlow { from{box-shadow:0 0 8px rgba(255,59,141,0.3);} to{box-shadow:0 0 20px rgba(255,59,141,0.75);} }
+
+    .wrapper { position:relative; z-index:5; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:64px 14px 75px; }
+    .screen { width:100%; max-width:610px; display:none; animation:screenEnter 0.85s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .screen.active { display:block; }
+    @keyframes screenEnter { from{opacity:0;transform:translateY(30px) scale(0.96);} to{opacity:1;transform:translateY(0) scale(1);} }
+
+    .glass-card {
+      background:linear-gradient(145deg,rgba(255,255,255,0.14),rgba(255,255,255,0.04));
+      backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,0.25);
+      border-radius:28px; padding:32px 20px; text-align:center;
+      box-shadow:0 24px 65px rgba(0,0,0,0.58), inset 0 0 28px rgba(255,59,141,0.14);
+      position:relative; overflow:hidden;
+    }
+    .glass-card::after {
+      content:""; position:absolute; top:-50%; left:-60%; width:40%; height:200%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);
+      transform:rotate(25deg); animation:cardShimmer 5.5s infinite; pointer-events:none;
+    }
+    @keyframes cardShimmer { 0%{left:-60%;} 100%{left:140%;} }
+
+    .heart-badge {
+      width:70px; height:70px; margin:0 auto 14px; border-radius:50%;
+      background:linear-gradient(135deg,var(--pink),var(--purple));
+      display:flex; align-items:center; justify-content:center; font-size:31px;
+      box-shadow:0 0 32px rgba(255,59,141,0.75); animation:pulseBeat 1.4s infinite;
+    }
+    @keyframes pulseBeat { 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
+
+    .title-script {
+      font-family:'Galada',cursive; font-size:32px; line-height:1.36;
+      background:linear-gradient(90deg,#ffd166,#ff6b9d,#4cc9f0,#ffd166); background-size:250% auto;
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:shine 4.5s linear infinite; margin-bottom:10px;
+    }
+    @keyframes shine { to{background-position:250% center;} }
+    .subtitle { font-size:15.5px; color:#f3e8ff; line-height:1.8; margin-bottom:18px; }
+
+    /* অ্যাপল স্টাইল পিন কিপ্যাড */
+    .pin-dots { display:flex; justify-content:center; gap:16px; margin:16px 0 22px; }
+    .pin-dot { width:19px; height:19px; border-radius:50%; border:2px solid rgba(255,255,255,0.6); background:rgba(255,255,255,0.08); transition:0.2s cubic-bezier(0.34,1.56,0.64,1); }
+    .pin-dot.filled { background:linear-gradient(135deg,#ff3b8d,#ffd166); border-color:#fff; transform:scale(1.28); box-shadow:0 0 18px rgba(255,59,141,0.95); }
+    .keypad-grid { display:grid; grid-template-columns:repeat(3,72px); gap:14px; justify-content:center; margin:0 auto; }
+    .key-btn {
+      width:72px; height:72px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.32);
+      color:#fff; font-family:inherit; font-size:24px; font-weight:700; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; backdrop-filter:blur(10px);
+      transition:transform 0.14s, box-shadow 0.2s; user-select:none;
+    }
+    .key-btn:active { transform:scale(0.84); box-shadow:0 0 24px rgba(255,209,102,0.85); }
+    .k-c1 { background:linear-gradient(135deg,rgba(255,59,141,0.52),rgba(157,78,221,0.52)); box-shadow:0 5px 16px rgba(255,59,141,0.32); }
+    .k-c2 { background:linear-gradient(135deg,rgba(76,201,240,0.46),rgba(114,9,183,0.52)); box-shadow:0 5px 16px rgba(76,201,240,0.32); }
+    .k-c3 { background:linear-gradient(135deg,rgba(255,209,102,0.46),rgba(255,59,141,0.52)); box-shadow:0 5px 16px rgba(255,209,102,0.32); }
+    .k-action { background:rgba(255,255,255,0.12); font-size:17px; }
+
+    .input-box, .textarea-box {
+      width:100%; padding:14px 16px; border-radius:15px; border:1.5px solid rgba(255,255,255,0.28);
+      background:rgba(10,3,22,0.62); color:#fff; font-family:inherit; font-size:16px; outline:none; margin-bottom:14px; transition:0.3s;
+    }
+    .input-box { text-align:center; }
+    .textarea-box { min-height:160px; resize:vertical; line-height:1.85; text-align:left; }
+    .input-box:focus, .textarea-box:focus { border-color:var(--pink); box-shadow:0 0 24px rgba(255,59,141,0.5); }
+
+    .btn-primary {
+      width:100%; padding:14px 20px; border:none; border-radius:15px;
+      background:linear-gradient(90deg,#ff3b8d,#9d4edd,#ff3b8d); background-size:200% auto;
+      color:#fff; font-family:inherit; font-size:17px; font-weight:600; cursor:pointer;
+      box-shadow:0 10px 28px rgba(255,59,141,0.5); transition:0.3s;
+    }
+    .btn-primary:hover { background-position:right center; transform:translateY(-2px); box-shadow:0 14px 34px rgba(255,59,141,0.7); }
+    .error-msg { margin-top:10px; font-size:14.5px; color:#ff9ebb; min-height:20px; text-align:center; }
+    .shake { animation:shakeAnim 0.4s ease; }
+    @keyframes shakeAnim { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
+
+    /* গ্র্যান্ড হ্যাপি নিউ ইয়ার স্প্ল্যাশ অ্যানিমেশন */
+    .hny-splash {
+      position:relative; text-align:center; padding:44px 22px; border-radius:30px;
+      background:linear-gradient(145deg,rgba(255,59,141,0.32),rgba(157,78,221,0.32));
+      border:2px solid var(--gold); backdrop-filter:blur(18px);
+      box-shadow:0 0 70px rgba(255,59,141,0.75); overflow:hidden;
+    }
+    .hny-ring {
+      position:absolute; top:50%; left:50%; width:260px; height:260px; margin:-130px 0 0 -130px;
+      border-radius:50%; border:2px dashed rgba(255,209,102,0.45);
+      animation:spinSlow 16s linear infinite; pointer-events:none;
+    }
+    @keyframes spinSlow { to{transform:rotate(360deg);} }
+    .hny-big {
+      font-family:'Galada',cursive; font-size:40px; line-height:1.36; position:relative; z-index:2;
+      background:linear-gradient(90deg,#ffd166,#fff,#ff6b9d,#4cc9f0,#ffd166); background-size:250% auto;
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      animation:shine 3s linear infinite, popZoom 1.15s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popZoom { 0%{transform:scale(0.35);opacity:0;} 100%{transform:scale(1);opacity:1;} }
+
+    .hero-banner {
+      text-align:center; padding:28px 20px; border-radius:26px; position:relative; overflow:hidden;
+      background:linear-gradient(145deg,rgba(255,59,141,0.22),rgba(76,201,240,0.14));
+      border:1.5px solid rgba(255,255,255,0.28); backdrop-filter:blur(14px); margin-bottom:28px;
+      box-shadow:0 16px 45px rgba(255,59,141,0.22);
+    }
+    .year-badge {
+      display:inline-block; padding:5px 18px; border-radius:50px;
+      background:linear-gradient(90deg,var(--gold),#ff8fab); color:#210738;
+      font-weight:700; font-size:14.5px; margin-bottom:10px; animation:softGlow 2s infinite alternate;
+    }
+    .hero-title { font-family:'Galada',cursive; font-size:35px; line-height:1.34; text-shadow:0 0 26px rgba(255,59,141,0.9); margin-bottom:10px; }
+
+    .stage-box { display:none; margin-bottom:38px; animation:screenEnter 0.85s ease forwards; }
+    .stage-box.unlocked { display:block; }
+    .level-header { text-align:center; margin-bottom:15px; }
+    .level-pill {
+      display:inline-block; padding:4px 13px; border-radius:20px; background:rgba(255,59,141,0.24);
+      border:1px solid rgba(255,117,160,0.55); color:var(--gold); font-size:13px; font-weight:600; margin-bottom:7px;
+    }
+    .section-heading { font-size:21px; font-weight:600; color:var(--gold); line-height:1.45; text-shadow:0 2px 12px rgba(255,209,102,0.35); }
+
+    /* খাম ও লাইটিং অ্যানিমেশন */
+    .envelope-closed {
+      background:linear-gradient(135deg,#ff4d8d,#9d1769); border-radius:22px; padding:36px 20px;
+      text-align:center; position:relative; border:2px solid rgba(255,215,235,0.5);
+      box-shadow:0 16px 40px rgba(255,59,141,0.4); cursor:pointer; overflow:hidden;
+      transition:transform 0.3s ease;
+    }
+    .envelope-closed:hover { transform:translateY(-4px) scale(1.01); }
+    .envelope-closed::before {
+      content:""; position:absolute; top:0; left:0; right:0; height:52%;
+      background:linear-gradient(180deg,rgba(255,255,255,0.22),transparent);
+      clip-path:polygon(0 0,100% 0,50% 100%); pointer-events:none;
+    }
+    .envelope-red {
+      background:linear-gradient(135deg,#e60026,#7a0014); border:2px solid #ffd166;
+      animation:loveGlow 1.8s infinite alternate;
+    }
+    @keyframes loveGlow {
+      from { box-shadow:0 0 28px rgba(255,0,55,0.55), inset 0 0 22px rgba(255,209,102,0.25); transform:scale(1); }
+      to { box-shadow:0 0 60px rgba(255,59,141,0.95), inset 0 0 38px rgba(255,209,102,0.48); transform:scale(1.015); }
+    }
+    .wax-seal {
+      width:64px; height:64px; margin:6px auto 12px; background:radial-gradient(circle,#ffd166,#f77f00);
+      border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px;
+      box-shadow:0 0 26px rgba(255,209,102,0.85); animation:pulseBeat 1.5s infinite;
+    }
+    .letter-paper {
+      display:none; background:linear-gradient(165deg,rgba(38,12,60,0.95),rgba(18,5,34,0.97));
+      border:1.5px solid rgba(255,182,217,0.45); border-radius:24px; padding:26px 20px;
+      line-height:1.98; font-size:16px; color:#fff0f6; box-shadow:0 20px 55px rgba(0,0,0,0.6);
+    }
+    .letter-paper.open { display:block; animation:unfoldPaper 0.8s cubic-bezier(0.22,1,0.36,1) forwards; }
+    @keyframes unfoldPaper { from{opacity:0;transform:scaleY(0.7) translateY(-15px);} to{opacity:1;transform:scaleY(1) translateY(0);} }
+    .letter-paper p { margin-bottom:14px; }
+    .quote-box { padding:13px 16px; border-left:3.5px solid var(--gold); background:rgba(255,209,102,0.1); border-radius:0 12px 12px 0; color:#ffe8a3; margin:15px 0; }
+
+    /* ৬টি কবিতার খাম (ভাসমান অ্যানিমেশনসহ) */
+    .env-status {
+      text-align:center; font-size:14.5px; color:#ffd166; margin-bottom:15px;
+      padding:9px 14px; border-radius:30px; background:rgba(255,209,102,0.12); border:1px solid rgba(255,209,102,0.4);
+    }
+    .env-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .mini-env {
+      position:relative; padding:26px 12px 18px; border-radius:18px; cursor:pointer; text-align:center;
+      background:linear-gradient(145deg,#c9184a,#7209b7); border:1.5px solid rgba(255,215,235,0.55);
+      box-shadow:0 12px 28px rgba(255,59,141,0.35); overflow:hidden; transition:transform 0.25s, box-shadow 0.25s;
+      animation:floatBob 3.4s ease-in-out infinite;
+    }
+    .mini-env:nth-child(even) { animation-delay:0.9s; }
+    .mini-env:nth-child(3n) { animation-delay:1.6s; }
+    @keyframes floatBob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+    .mini-env:hover { box-shadow:0 16px 38px rgba(255,59,141,0.68); }
+    .mini-env::before {
+      content:""; position:absolute; top:0; left:0; right:0; height:48%;
+      background:linear-gradient(180deg,rgba(255,255,255,0.25),transparent);
+      clip-path:polygon(0 0,100% 0,50% 100%); pointer-events:none;
+    }
+    .mini-env.read { background:linear-gradient(145deg,#2b0847,#4b0d38); border-color:var(--gold); opacity:0.9; animation:none; }
+    .mini-env-icon { font-size:31px; margin-bottom:6px; position:relative; z-index:2; }
+    .mini-env-title { font-size:15px; font-weight:600; color:#fff; position:relative; z-index:2; line-height:1.45; }
+    .mini-env-badge { font-size:12px; color:var(--gold); margin-top:6px; display:block; }
+
+    /* অ্যানিমেটেড পেপার মডাল */
+    #poem-modal {
+      position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center;
+      padding:18px; background:rgba(8,2,18,0.86); backdrop-filter:blur(14px);
+    }
+    #poem-modal.show { display:flex; }
+    .poem-paper-modal {
+      width:100%; max-width:520px; max-height:86vh; overflow-y:auto;
+      background:linear-gradient(165deg,#3d0a5e,#1a042b 55%,#4e092e);
+      border:2px solid var(--gold); border-radius:26px; padding:28px 22px; text-align:center;
+      box-shadow:0 0 70px rgba(255,59,141,0.8);
+      animation:paperZoom 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    @keyframes paperZoom { 0%{opacity:0;transform:scale(0.3) rotateX(40deg);} 70%{transform:scale(1.04) rotateX(0deg);} 100%{opacity:1;transform:scale(1) rotateX(0deg);} }
+    .poem-verse { font-size:16.5px; line-height:2.05; color:#fff2f8; margin:16px 0; white-space:pre-line; }
+    .poem-note {
+      font-size:14.8px; line-height:1.8; color:#ffe8a3; padding:12px 14px; border-radius:14px;
+      background:rgba(255,209,102,0.12); border:1px dashed rgba(255,209,102,0.5); margin-bottom:18px;
+    }
+
+    /* পেন্সিল দিয়ে লেখা চিঠি */
+    .parvez-paper {
+      display:none; background:linear-gradient(165deg,rgba(56,6,34,0.96),rgba(22,4,26,0.98));
+      border:2px solid #ff4d6d; border-radius:24px; padding:26px 20px;
+      line-height:2.02; font-size:16.2px; color:#fff0f6;
+      box-shadow:0 0 55px rgba(255,30,86,0.5), inset 0 0 32px rgba(255,77,109,0.2);
+    }
+    .parvez-paper.open { display:block; animation:unfoldPaper 0.85s ease; }
+    #typed-letter { white-space:pre-line; }
+    .pencil-cursor { display:inline-block; font-size:23px; margin-left:3px; animation:pencilWrite 0.32s infinite alternate ease-in-out; }
+    @keyframes pencilWrite { from{transform:translate(0,0) rotate(-12deg);} to{transform:translate(4px,-6px) rotate(10deg);} }
+    .skip-type-btn {
+      margin-top:14px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,209,102,0.45);
+      color:var(--gold); padding:7px 15px; border-radius:20px; font-family:inherit; font-size:13.5px; cursor:pointer;
+    }
+
+    .cards-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    .magic-card {
+      background:linear-gradient(135deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04));
+      border:1px solid rgba(255,255,255,0.22); border-radius:18px; padding:16px 18px; cursor:pointer; transition:0.3s;
+    }
+    .magic-card:hover { transform:translateY(-2px); border-color:#ff75a0; }
+    .magic-card.opened { background:linear-gradient(135deg,rgba(255,59,141,0.24),rgba(157,78,221,0.26)); border-color:rgba(255,209,102,0.65); }
+    .card-front { display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:600; font-size:16px; color:#ffe3f1; }
+    .card-back { display:none; margin-top:11px; padding-top:11px; border-top:1px dashed rgba(255,255,255,0.28); font-size:15.5px; line-height:1.85; color:#fff; }
+    .magic-card.opened .card-back { display:block; animation:screenEnter 0.4s ease; }
+    .magic-card.opened .tap-hint { display:none; }
+    .tap-hint { font-size:12.5px; padding:4px 10px; border-radius:20px; background:rgba(255,255,255,0.14); color:var(--gold); white-space:nowrap; }
+
+    .next-btn {
+      margin-top:20px; width:100%; padding:14px 18px; border-radius:50px;
+      border:1.5px solid rgba(255,209,102,0.7);
+      background:linear-gradient(90deg,rgba(255,59,141,0.92),rgba(157,78,221,0.92));
+      color:#fff; font-family:inherit; font-size:16.5px; font-weight:600; cursor:pointer;
+      box-shadow:0 8px 26px rgba(255,59,141,0.48); transition:transform 0.2s;
+    }
+    .next-btn:hover { transform:scale(1.02); }
+
+    .q-card { background:linear-gradient(145deg,rgba(255,255,255,0.11),rgba(255,255,255,0.04)); border:1px solid rgba(255,255,255,0.2); border-radius:18px; padding:16px; margin-bottom:13px; transition:0.3s; }
+    .q-card.answered { border-color:rgba(255,209,102,0.8); background:rgba(255,59,141,0.16); }
+    .q-title { font-size:15.8px; font-weight:600; color:#ffe8f4; margin-bottom:11px; line-height:1.68; }
+    .q-opts { display:flex; flex-wrap:wrap; gap:8px; }
+    .q-opt-btn { padding:8px 15px; border-radius:50px; border:1px solid rgba(255,255,255,0.3); background:rgba(15,5,30,0.55); color:#fff; font-family:inherit; font-size:14.2px; cursor:pointer; transition:0.2s; }
+    .q-opt-btn.selected { background:linear-gradient(90deg,#ff3b8d,#ffd166); color:#1f0533; font-weight:700; border-color:#fff; box-shadow:0 0 16px rgba(255,209,102,0.65); transform:scale(1.04); }
+
+    /* শেষ বক্স ও পাখি-খাম উড়ে যাওয়া */
+    .reply-card { background:linear-gradient(155deg,rgba(44,7,74,0.95),rgba(75,11,47,0.95)); border:2px solid var(--gold); border-radius:26px; padding:26px 20px; box-shadow:0 0 46px rgba(255,59,141,0.5); }
+    #flying-stage { display:none; min-height:290px; position:relative; text-align:center; padding:30px 10px; }
+    #flying-stage.active { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    #bird-carrier { position:relative; display:inline-flex; flex-direction:column; align-items:center; transition:transform 2.7s cubic-bezier(0.45,0,0.55,1), opacity 2.7s ease; z-index:80; }
+    .bird-actor { font-size:60px; line-height:1; filter:drop-shadow(0 0 16px rgba(255,255,255,0.85)); animation:birdFlap 0.34s infinite alternate ease-in-out; }
+    @keyframes birdFlap { from{transform:translateY(0) scaleY(1) rotate(-7deg);} to{transform:translateY(-10px) scaleY(0.86) rotate(7deg);} }
+    .love-env-fly { width:205px; padding:18px 14px; margin-top:-6px; background:linear-gradient(135deg,#ff4d8d,#c9184a); border:2px solid var(--gold); border-radius:16px; box-shadow:0 12px 38px rgba(255,59,141,0.75); }
+    .love-env-fly::before { content:"💌"; font-size:34px; display:block; margin-bottom:4px; }
+    #bird-carrier.fly-away { transform:translate(65px,-118vh) scale(0.45) rotate(-15deg); opacity:0.08; }
+    .sent-success { display:none; text-align:center; padding:28px 18px; border-radius:24px; background:linear-gradient(160deg,#3c096c,#590d22); border:2px solid var(--gold); margin-top:16px; box-shadow:0 0 45px rgba(255,209,102,0.35); }
+    .sent-success.show { display:block; animation:screenEnter 0.85s ease forwards; }
+
+    @media(max-width:400px){ .env-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="bg-glow g3"></div>
+  <div id="love-flash"></div>
+  <canvas id="effects-canvas"></canvas>
+
+  <audio id="bg-music" loop preload="auto"><source src="song.mp3" type="audio/mpeg" /></audio>
+  <div id="progress-pill">❤️ ধাপ: <span id="step-count">১</span> / ৬</div>
+  <button id="music-btn" onclick="toggleMusic()">🎵 গান চলছে</button>
+
+  <div id="poem-modal">
+    <div class="poem-paper-modal">
+      <div style="font-size:34px;margin-bottom:4px;">💌✨</div>
+      <h3 id="modal-poem-title" class="title-script" style="font-size:28px;"></h3>
+      <div id="modal-poem-verse" class="poem-verse"></div>
+      <div id="modal-poem-note" class="poem-note"></div>
+      <button class="btn-primary" onclick="closePoemModal()">✅ পড়া শেষ — আরেকটি খাম খোলো ✨</button>
+    </div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- লক ১: অ্যাপল কালারফুল পিন কিপ্যাড -->
+    <section id="screen-lock-1" class="screen active">
+      <div class="glass-card" id="card-lock-1">
+        <div class="heart-badge">🔐</div>
+        <h1 class="title-script">ভালোবাসার গোপন পিন</h1>
+        <p class="subtitle">
+          “তুমি আমার ভাঙা হৃদয়ের একমাত্র আলো, আমার বেঁচে থাকার একমাত্র কারণ।”<br />
+          নিচের রঙিন বোতামে স্পর্শ করে নতুন বছরের পিনটি লিখো সোনা...
+        </p>
+        <div class="pin-dots" id="pin-dots">
+          <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+        <div class="keypad-grid">
+          <button type="button" class="key-btn k-c1" onclick="pressPin('1')">1</button>
+          <button type="button" class="key-btn k-c2" onclick="pressPin('2')">2</button>
+          <button type="button" class="key-btn k-c3" onclick="pressPin('3')">3</button>
+          <button type="button" class="key-btn k-c2" onclick="pressPin('4')">4</button>
+          <button type="button" class="key-btn k-c3" onclick="pressPin('5')">5</button>
+          <button type="button" class="key-btn k-c1" onclick="pressPin('6')">6</button>
+          <button type="button" class="key-btn k-c3" onclick="pressPin('7')">7</button>
+          <button type="button" class="key-btn k-c1" onclick="pressPin('8')">8</button>
+          <button type="button" class="key-btn k-c2" onclick="pressPin('9')">9</button>
+          <button type="button" class="key-btn k-action" onclick="clearPin()">মুছুন</button>
+          <button type="button" class="key-btn k-c1" onclick="pressPin('0')">0</button>
+          <button type="button" class="key-btn k-action" onclick="backPin()">⌫</button>
+        </div>
+        <div id="err-1" class="error-msg"></div>
+      </div>
+    </section>
+
+    <!-- লক ২ -->
+    <section id="screen-lock-2" class="screen">
+      <div class="glass-card" id="card-lock-2">
+        <div class="heart-badge">❤️</div>
+        <h1 class="title-script">একটি হৃদয়ের প্রশ্ন</h1>
+        <p class="subtitle">
+          <strong style="color:#ffd166;font-size:21px;display:block;margin-top:6px;">তোমার ভালোবাসার নাম কি?</strong>
+        </p>
+        <input type="text" id="pass-2" class="input-box" placeholder="এখানে নামটি লিখো..." onkeypress="if(event.key==='Enter') checkPass2()" />
+        <button class="btn-primary" onclick="checkPass2()">উত্তর দিয়ে শুরু করো ✨</button>
+        <div id="err-2" class="error-msg"></div>
+      </div>
+    </section>
+
+    <!-- হ্যাপি নিউ ইয়ার গ্র্যান্ড অ্যানিমেশন -->
+    <section id="screen-hny" class="screen">
+      <div class="hny-splash">
+        <div class="hny-ring"></div>
+        <div style="font-size:54px;margin-bottom:10px;position:relative;z-index:2;">🎆💖🥂</div>
+        <h1 class="hny-big">হ্যাপি নিউ ইয়ার,<br />আমার প্রিয় জায়েদা বউ!</h1>
+        <p style="font-size:16.5px;line-height:1.9;color:#fff0f6;margin:16px 0 24px;position:relative;z-index:2;">
+          ২০২৭ সালের প্রতিটি ভোর, প্রতিটি রাত আর আমার পুরো জীবনটা শুধু তোমার জন্যই।<br />
+          পারভেজের হৃদয়ের প্রতিটি স্পন্দন আজ তোমার নামে বাজছে...
+        </p>
+        <button class="btn-primary" style="position:relative;z-index:2;" onclick="enterDiary()">💖 ভালোবাসার ডায়েরিটি খোলো 💖</button>
+      </div>
+    </section>
+
+    <!-- মূল ডায়েরি -->
+    <section id="screen-main" class="screen">
+      <div class="hero-banner">
+        <div class="year-badge">✨ ২০২৭ — পারভেজ ও জায়েদা ✨</div>
+        <h1 class="hero-title">আমার সোনা বউ জায়েদা!</h1>
+        <p style="font-size:15.5px;line-height:1.85;color:#ffe5f1;">
+          সময় নিয়ে ধীরে ধীরে প্রতিটি ধাপ পড়ো সোনা... আজ আমার বুকের ভেতরের সব অশ্রু আর ভালোবাসা তোমার পায়ে সঁপে দিলাম।
+        </p>
+      </div>
+
+      <!-- ধাপ ১ -->
+      <div id="stage-1" class="stage-box unlocked">
+        <div class="level-header">
+          <div class="level-pill">ধাপ ১ / ৬</div>
+          <h2 class="section-heading">✉️ প্রথম খাম: ডিসেম্বরের ভাঙা হৃদয়ে আলো হয়ে আসা</h2>
+        </div>
+        <div id="env-1" class="envelope-closed" onclick="openEnvelope1()">
+          <div class="wax-seal">❤️</div>
+          <h3 style="font-size:20px;margin-bottom:5px;">অশ্রুভেজা রাতে তোমার স্নেহ</h3>
+          <p style="font-size:14.5px;opacity:0.9;">খামটি খোলার জন্য এখানে স্পর্শ করো...</p>
+        </div>
+        <div id="letter-1" class="letter-paper">
+          <p><strong>আমার কলিজার টুকরা বউ,</strong></p>
+          <p>
+            মানুষের জীবনে এমন কিছু সময় আসে যখন চারপাশে আলো থাকলেও ভেতরটা ঘন অন্ধকারে ডুবে থাকে। ২০২৬ সালের ডিসেম্বরের শুরুতে আমার ঠিক তেমনই অবস্থা ছিল। বুকের ভেতরটা ভেঙে চুরমার হয়ে গিয়েছিল; মনে হচ্ছিল এই নিষ্ঠুর পৃথিবীতে আমার চোখের পানি মোছার মতো আর কেউ নেই।
+          </p>
+          <p>
+            ঠিক সেই ধ্বংসস্তূপের ভেতর থেকে হাত ধরে আমাকে টেনে তুলেছিলে তুমি! আমার ভাঙা অবস্থায় তুমি আমাকে ঘৃণা করোনি, বরং নিজের বুকে জড়িয়ে নিয়েছিলে। আমার প্রতিটা দীর্ঘশ্বাসে তুমি শান্তির বাতাস হয়ে এসেছো।
+          </p>
+          <div class="quote-box">“তুমি না থাকলে ডিসেম্বরের ওই অন্ধকারেই আমি শেষ হয়ে যেতাম জায়েদা—আজ আমার শ্বাস নেওয়ার একমাত্র কারণ শুধুই তুমি।”</div>
+          <button class="next-btn" onclick="unlockStage(2)">🥀 ধাপ ২: যখন মনটা ভীষণ কেঁদে ওঠে 🥀</button>
+        </div>
+      </div>
+
+      <!-- ধাপ ২ -->
+      <div id="stage-2" class="stage-box">
+        <div class="level-header">
+          <div class="level-pill">ধাপ ২ / ৬</div>
+          <h2 class="section-heading">💊 তোমার মায়া ছাড়া আমি কতটা অসহায়</h2>
+        </div>
+        <div class="cards-grid">
+          <div class="magic-card" onclick="openCard(this)"><div class="card-front"><span>🥺 যখন তোমাকে হারানোর ভয়ে বুক কাঁপে</span><span class="tap-hint">খোলো 👆</span></div><div class="card-back">জায়েদা বউ, জীবনে একবার ভেঙেছি, কিন্তু তোমাকে হারালে আমার আর উঠে দাঁড়ানোর শক্তি থাকবে না। আমাকে তোমার বুকের সাথে শক্ত করে বেঁধে রাখো চিরদিন।</div></div>
+          <div class="magic-card" onclick="openCard(this)"><div class="card-front"><span>😭 যখন অতীতের কষ্টগুলো মনে পড়ে</span><span class="tap-hint">খোলো 👆</span></div><div class="card-back">তখন শুধু তোমার মুখটা মনে করি আর চোখের জল মুছি। তোমার ত্যাগ আর পাগল ভালোবাসার কাছে আমার সমস্ত অতীত আজ পরাজিত হয়েছে।</div></div>
+          <div class="magic-card" onclick="openCard(this)"><div class="card-front"><span>❤️ যখন তুমি আদর করে বুকে টেনে নাও</span><span class="tap-hint">খোলো 👆</span></div><div class="card-back">মনে হয় পৃথিবীর সব স্বর্গ তোমার ওই বুকের ভেতরেই লুকানো আছে। সব যন্ত্রণা নিমিষেই মিলিয়ে যায় তোমার মায়ায়।</div></div>
+        </div>
+        <button class="next-btn" onclick="unlockStage(3)">💌 ধাপ ৩: ৬টি ভালোবাসার কবিতা ও ছন্দের খাম 💌</button>
+      </div>
+
+      <!-- ধাপ ৩: ৬টি কবিতার খাম -->
+      <div id="stage-3" class="stage-box">
+        <div class="level-header">
+          <div class="level-pill">ধাপ ৩ / ৬</div>
+          <h2 class="section-heading">📜 ভালোবাসা ও মায়ার ৬টি খাম</h2>
+          <p style="font-size:14.5px;color:#f3e8ff;margin-top:5px;">একটি করে খাম খোলো সোনা বউ—প্রতিটি খামের ভেতর লুকানো আছে শুধু তোমার জন্য লেখা কবিতা ও ছন্দ!</p>
+        </div>
+        <div id="env-status" class="env-status">খাম খোলা হয়েছে: ০ / ৬টি (সবগুলো খাম খুলে দেখো সোনা ❤️)</div>
+        <div class="env-grid" id="poem-env-grid"></div>
+        <button id="after-poems-btn" class="next-btn" style="display:none;" onclick="unlockStage(4)">❤️ ধাপ ৪: পারভেজের সবচেয়ে বড় লাল খামটি খোলো ❤️ </button>
+      </div>
+
+      <!-- ধাপ ৪: পারভেজের লাল খাম -->
+      <div id="stage-4" class="stage-box">
+        <div class="level-header">
+          <div class="level-pill">ধাপ ৪ / ৬ — হৃদয়ের সবচেয়ে গভীর চিঠি</div>
+          <h2 class="section-heading">❤️ প্রশ্নগুলোর আগে পারভেজের এই চিঠিটি মন দিয়ে পড়ো</h2>
+        </div>
+        <div id="env-parvez" class="envelope-closed envelope-red" onclick="openParvezEnvelope()">
+          <div class="wax-seal">💌</div>
+          <h3 style="font-size:22px;color:#ffd166;margin-bottom:6px;">তোমার প্রিয়তম পারভেজ</h3>
+          <p style="font-size:15px;color:#ffe5ec;">লাল খামটি খোলার জন্য এখানে স্পর্শ করো, জায়েদা বউ...</p>
+        </div>
+        <div id="parvez-paper" class="parvez-paper">
+          <span id="typed-letter"></span><span id="pencil-cursor" class="pencil-cursor">✏️</span>
+          <div style="text-align:center;">
+            <button id="skip-type-btn" class="skip-type-btn" onclick="finishTypingNow()">সম্পূর্ণ চিঠিটি একসাথে পড়ো ✨</button>
+          </div>
+          <button id="after-parvez-btn" class="next-btn" style="display:none;" onclick="unlockStage(5)">💘 ধাপ ৫: এবার হৃদয়ের ৩০টি প্রশ্নের উত্তর দাও 💘</button>
+        </div>
+      </div>
+
+      <!-- ধাপ ৫: ৩০টি প্রশ্ন -->
+      <div id="stage-5" class="stage-box">
+        <div class="level-header">
+          <div class="level-pill">ধাপ ৫ / ৬</div>
+          <h2 class="section-heading">💘 আমার ৩০টি প্রশ্নের সত্যি উত্তর দাও তো সোনা বউ</h2>
+        </div>
+        <div id="questions-container"></div>
+        <div id="err-q" class="error-msg"></div>
+        <button class="next-btn" onclick="finishQuestions()">✅ সম্পন্ন হয়েছে — শেষ বক্স খোলো ✨</button>
+      </div>
+
+      <!-- ধাপ ৬: শেষ বক্স ও পাখি অ্যানিমেশন -->
+      <div id="stage-6" class="stage-box">
+        <div class="level-header">
+          <div class="level-pill">শেষ ধাপ: ৬ / ৬</div>
+          <h2 class="section-heading">🕊️ এবার তোমার মনের সব কথা এই বক্সে লিখো</h2>
+        </div>
+        <div class="reply-card" id="reply-form-box">
+          <p style="font-size:15.8px;line-height:1.85;color:#ffe3f1;margin-bottom:16px;text-align:center;">
+            তোমার মনের কথা এই বক্সে সুন্দর করে লিখে দাও, আমার সোনা বউ। পারভেজের সব লেখা পড়ে তোমার কেমন লাগলো, ২০২৭-এ আমার কাছে তোমার কী চাওয়া, তোমার সমস্ত আবেগ মন খুলে বাংলায় লিখো।
+          </p>
+          <textarea id="heart-message" class="textarea-box" placeholder="এখানে তোমার মনের সব কথা বাংলায় সুন্দর করে লিখো..."></textarea>
+          <button id="send-btn" class="btn-primary" onclick="sendToEmail()">পাঠিয়ে দাও 💌</button>
+          <div id="err-send" class="error-msg"></div>
+        </div>
+        <div id="flying-stage">
+          <div id="bird-carrier">
+            <div class="bird-actor">🕊️</div>
+            <div class="love-env-fly">
+              <div style="font-size:14px;font-weight:700;color:#ffd166;">জায়েদা বউয়ের ভালোবাসার খাম</div>
+              <div style="font-size:12px;color:#ffe3f1;">পারভেজের হৃদয়ের পথে...</div>
+            </div>
+          </div>
+          <p style="margin-top:24px;font-size:16px;color:#ffd166;">পাখিটি তোমার ভালোবাসার খামটি ধরে আকাশে উড়ে যাচ্ছে... ✨</p>
+        </div>
+        <div id="sent-success" class="sent-success">
+          <div style="font-size:48px;margin-bottom:8px;">🎆🕊️❤️</div>
+          <h2 class="title-script" style="font-size:31px;">পাখিটি তোমার খাম পারভেজের কাছে পৌঁছে দিয়েছে!</h2>
+          <p style="font-size:16.5px;line-height:1.9;color:#fff0f6;margin-top:10px;">
+            জায়েদা বউ, তোমার প্রতিটি উত্তর আর মনের কথা আমার সারা জীবনের সম্পদ হয়ে রইল।<br />
+            হ্যাপি নিউ ইয়ার ২০২৭! ভালোবাসি তোমাকে, আমার বাবুর আম্মু।
+          </p>
+          <button class="next-btn" onclick="celebrateMore()">🥰 ভালোবাসার আতশবাজি ছড়াও 🥰 </button>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'এখানে_তোমার_গুগল_স্ক্রিপ্ট_লিংক_বসাও';
+    const validNames = ['পারভেজ', 'পারভেজ ', 'parvez'];
+
+    const poemsData = [
+      { title: "খাম ১: ভাঙা বুকের একমাত্র সান্ত্বনা", verse: "ডিসেম্বরের আঁধার রাতে যখন কাঁদত মন,\nতুমি এসে ধরলে হাত, হলে আপনজন।\nআমার ভাঙা বুকের ওপর রাখলে মায়ার হাত,\nতোমার স্নেহে ভোর হয়ে যায় আমার কালো রাত।", note: "সত্যি জায়েদা, যে রাতে পৃথিবীর কেউ আমার পাশে ছিল না, সেই রাতে তুমিই আমার সব অন্ধকার মুছে দিয়েছিলে।" },
+      { title: "খাম ২: আমার সোনা বউ", verse: "একটা মানুষ সব হারালেও পায় যে নতুন প্রাণ,\nতোমার নামে লিখে দিলাম হৃদয়ের সব গান।\nভালোবাসা কাকে বলে শিখিয়ে দিলে তুমি,\nতোমার পায়ের কাছেই যেন আমার স্বর্গভূমি।", note: "আমার ঘরের লক্ষ্মী বউ হয়ে সারাজীবন শুধু আমার পাশেই থেকো সোনা..." },
+      { title: "খাম ৩: অতীত মুছে দেওয়ার ছন্দ", verse: "যা হারিয়ে গেছে দূরে, ফিরে দেখব না আর,\nতোমার মায়ায় বেঁধে নিলাম নতুন করে সংসার।\nঅতীত নামের কালো মেঘ উড়ে গেছে দূরে,\nআজ শুধুই ‘জায়েদা’ বাজে আমার মনের সুরে।", note: "তুমি কখনো ভয় পেয়ো না সোনা, পারভেজ তোমাকে ছেড়ে আর কারো কাছে কখনো যাবে না।" },
+      { title: "খাম ৪: তোমার ত্যাগের ঋণ", verse: "সবার মায়া তুচ্ছ করে ধরলে আমার হাত,\nতোমার ত্যাগের কাছে হার মানল হাজারো প্রভাত।\nবুকের ভেতর আগলে নিলে যখন অসহায় ছিলাম,\nআজ জীবনে শেষ শ্বাসেও তোমার হয়ে রইলাম।", note: "তোমার এই ঋণ আমি কোনোদিন শোধ করতে পারব না, শুধু সারাজীবন তোমাকে রানীর মতো ভালোবেসে যাব।" },
+      { title: "খাম ৫: আমার বাবুর আম্মু", verse: "ছোট্ট একটি স্বপ্নের ঘর, তুমি তাহার রানী,\nতোমার হাসির শব্দে হবে সুখের জয়ধ্বনি।\nবাবুর আম্মু হয়ে তুমি ডাকবে আমায় কাছে,\nজগৎ জুড়ে এমন সুখ আর বলো কোথায় আছে?", note: "এই ২০২৭ সালে আমার সবচেয়ে পবিত্র স্বপ্ন—তোমাকে আমার ঘরের বউ আর আমার বাবুর আম্মু বানানো!" },
+      { title: "খাম ৬: চিরদিনের ওয়াদা", verse: "সাতাশ এলো নতুন সাজে, আরও আসুক শত,\nতোমায় ভালোবেসে যাব প্রতিটি দিন অবিরত।\nচোখের কোণে জমলে জল, বুকে দেব ঠাঁই,\nমৃত্যু পর্যন্ত জায়েদা শুধু তোমাকেই তো চাই।", note: "কথা দিলাম বউ, বুড়ো হওয়া পর্যন্ত ঠিক এভাবেই তোমার হাত ধরে থাকব।" }
+    ];
+    const openedPoems = new Set();
+    let currentPoemIdx = -1;
+
+    function renderPoemEnvelopes() {
+      const grid = document.getElementById('poem-env-grid');
+      grid.innerHTML = '';
+      poemsData.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = 'mini-env' + (openedPoems.has(idx) ? ' read' : '');
+        div.onclick = () => openPoemEnv(idx);
+        div.innerHTML = `<div class="mini-env-icon">${openedPoems.has(idx) ? '📖' : '💌'}</div>
+          <div class="mini-env-title">${p.title}</div>
+          <span class="mini-env-badge">${openedPoems.has(idx) ? 'পড়া হয়েছে ✅' : 'খোলার জন্য স্পর্শ করো ✨'}</span>`;
+        grid.appendChild(div);
+      });
+    }
+    renderPoemEnvelopes();
+
+    function openPoemEnv(idx) {
+      currentPoemIdx = idx;
+      const p = poemsData[idx];
+      document.getElementById('modal-poem-title').textContent = p.title;
+      document.getElementById('modal-poem-verse').textContent = p.verse;
+      document.getElementById('modal-poem-note').textContent = p.note;
+      document.getElementById('poem-modal').classList.add('show');
+      triggerFlash(); launchFireworksBurst(5); spawnHearts(18);
+    }
+
+    function closePoemModal() {
+      document.getElementById('poem-modal').classList.remove('show');
+      if (currentPoemIdx !== -1) {
+        openedPoems.add(currentPoemIdx);
+        renderPoemEnvelopes();
+        const rem = poemsData.length - openedPoems.size;
+        const st = document.getElementById('env-status');
+        if (rem > 0) {
+          st.textContent = `খোলা হয়েছে: ${toBanglaNum(openedPoems.size)} / ৬টি — এবার আরেকটি খাম সিলেক্ট করো সোনা ❤️`;
+        } else {
+          st.textContent = `দারুণ! সবগুলো ৬টি খাম পড়া শেষ হয়েছে ✅ এবার নিচের বাটনে ক্লিক করো!`;
+          document.getElementById('after-poems-btn').style.display = 'block';
+        }
+      }
+    }
+
+    const parvezFullLetter = `হ্যাপি নিউ ইয়ার আমার সোনা বউ জায়েদা, আমার কলিজার টুকরা, আমার জান, আমার পুরো দুনিয়া।
+
+আজকের এই চিঠিটা আমি কোনো সাজানো গুছানো শব্দ দিয়ে লিখছি না বউ। আজ আমি আমার বুকটা চিরে, একদম নগ্ন সত্য আর চোখের জল মিশিয়ে তোমাকে সব কথা লিখছি। তুমি একটুও তাড়াহুড়ো কোরো না সোনা—খুব ধীরস্থিরভাবে, মন দিয়ে আমার প্রতিটা শব্দ পড়ে দেখো। কারণ এই লেখাগুলোর মাঝে আমার পুরো অস্তিত্বটা লুকানো আছে।
+
+সত্য কথা কি জানো? তুমি যখন প্রথম আমার জীবনে আসছো, তোমার সাথে যখন সম্পর্ক শুরু হইলো—বিশ্বাস করো বউ, তখন তোমার প্রতি আমার কোনো ভালোবাসা ছিলই না। একটা মানুষ আমার জীবন থেকে হঠাৎ করে চলে গেল, আমি ভেতর থেকে একদম শেষ হয়ে গিয়েছিলাম, দম বন্ধ হয়ে আসত, খুব কষ্টে ছিলাম বুঝছো? রাতের পর রাত বালিশে মুখ গুঁজে কাঁদতাম। মূলত সেই অসহ্য যন্ত্রণা আর একাকীত্ব ভুলতেই আমি তোমার সাথে কথা বলা শুরু করেছিলাম। কিন্তু আজ সব সত্যি তোমাকে বলে দেওয়াটা সবচেয়ে ভালো মনে করি—কারণ তুমি তো আমার বউ, আমার অর্ধাঙ্গিনী, তোমার কাছে আমার কোনো কিছু লুকানো উচিত না।
+
+শুরুতে তোমার প্রতি আমার কোনো ফিলিংসই ছিল না; ভালোবাসা তো দূরের কথা, সামান্য মায়াও ছিল না। কিন্তু দিন যত গেল, এক পর্যায়ে এসে তোমার সম্পর্কে যতটুকু বুঝলাম, যতটুকু জানলাম, যতটুকু দেখলাম—বিশ্বাস করো জায়েদা, আজ তোমার প্রতি আমার আকাশ সমান মায়া জন্মে গেছে! জানি না আমার এই কথাটা তুমি কতটুকু বিশ্বাস করবা, তবে আমার বুকের ভেতরের সৃষ্টিকর্তা জানেন—তোমাকে দেখলে, তোমার নামটা শুনলে, তোমার কথা ভাবলে আমার বুকটা ভালোবাসায় আর মায়ায় ভারী হয়ে আসে। এখন আমি বুক ফুলিয়ে, সমস্ত পৃথিবীর সামনে দাঁড়িয়ে তোমাকে ওয়াদা করতে পারি যে, আমি আজীবন তোমার হাতটা ধরে রাখতে পারব।
+
+সত্যি বলতে কখনো কখনো বুকের কোনো গহীন কোণে পুরনো ক্ষতের সামান্য দাগ হয়তো এখনো রয়ে গেছে, হয়তো শতভাগ মুছে ফেলতে এখনো একটু সময় লাগছে। কিন্তু কিছুদিন আগে একদম একা বসে গভীরভাবে চিন্তা করে দেখলাম—যে মানুষটা আমার জন্য এত পাগল, যে মেয়েটা বিবাহিত হয়েও, সমাজের হাজারটা ভয় আর নিজের পুরো সংসার পেছনে ফেলে শুধু আমার কাছে আসতে রাজি, আমার সব ছোট-বড় ইচ্ছা পূরণ করতে রাজি, আমার এক ফোঁটা হাসির জন্য নিজের জীবন পর্যন্ত বাজি রাখতে রাজি—তবে আমি কেন তার জন্য পারব না? বলো বউ, আমি কেন পারব না? পৃথিবীর সব মানুষ পারলে আমি কেন পারব না? হ্যাঁ, আমিও অবশ্যই পারব! তোমার ভালোবাসার জন্য আমি আমার সব অতীতকে গলা টিপে মেরে ফেলতেও রাজি!
+
+তুমি কখনো, এক সেকেন্ডের জন্যও টেনশন কোরো না যে আমি হারিয়ে যাবো, কিংবা অতীতের সেই মানুষটা যদি কোনোদিন ফিরে আসে তবে আমি তোমাকে ছেড়ে তার কাছে আবার চলে যাবো। কখনোই না জায়েদা, কক্ষণোই না! আমার মনের কোনো ক্ষুদ্র কোণে যদি অতীতের কোনো ছায়া থেকেও থাকে, তবুও আমি তোমাকে ছেড়ে কোথাও যাব না—মেরে ফেললেও তোমাকে ছাড়ব না। অন্তত এতটুকু বিশ্বাস তোমার পারভেজের ওপর রেখো বউ। আমি তোমাকে সত্যিই মন থেকে ভীষণ ভালোবাসি, নিজের অজান্তেই তোমাকে নিজের প্রাণের চেয়েও বেশি ভালোবেসে ফেলেছি।
+
+আমি চাই তুমি চিরদিন আমার হাত ধরে আজীবন আমার সাথে চলো। কখনো আমাকে ছেড়ে যেয়ো না, কক্ষণো না। কারণ তুমি যদি কোনোদিন হাত ছেড়ে দাও, তবে এই ভেঙে যাওয়া পারভেজ আর কখনোই সোজা হয়ে দাঁড়াতে পারবে না। এই নতুন বছর ২০২৭ উপলক্ষে আমি চাই দুজনে নতুন করে ওয়াদা করি, নতুন করে আমাদের স্বপ্নের জীবনটা গড়ি। ২০২৬ সালের সমস্ত অশ্রু, সমস্ত হাহাকার আর অতীতের তিক্ত স্মৃতিগুলোকে ডাস্টবিনে ছুড়ে ফেলে দিয়ে আমি চাই তুমি আমাকে তোমার জীবনের সবকিছু মনে করো—তোমার বাবা-মা, তোমার ঘর, তোমার শান্তি, তোমার সবকিছু।
+
+হয়তো আমার কথাগুলো একটু উল্টাপাল্টা হয়েছে, মনের আবেগে গুছিয়ে বলতে পারিনি—একটু মানিয়ে নিয়ো সোনা বউ... কিন্তু আমার এই এলোমেলো কথার ভেতরের সত্যিটা একদম খাঁটি সোনা। আমি কিন্তু তোমাকে সত্যিই বিয়া করতে চাই, বুঝছো? আমি কোনো টাইমপাস করতে আসিনি, কোনো মিথ্যা স্বপ্ন দেখাতে আসিনি। আমি তোমাকে সত্যিই আমার ঘরের বউ বানাতে চাই। আমি তোমাকে সত্যিই আমার বাবুর আম্মু বানাতে চাই।
+
+বলো না সোনা—হইবা আমার বাবুর আম্মু? হইবা আমার স্বপ্নের রানী? হইবা আমার সোনার টুকরা, আমার সোনা বউ? আজীবনের লাইগা আমার হইবা? কও... আমার বুকের ভেতর মুখ লুকিয়ে শুধু একবার বলো যে তুমি সারাজীবন শুধু পারভেজেরই থাকবা!
+
+আমি তোমাকে চিরদিনের লাইগা চাই, একদম চিরদিনের জন্য। তুমি যে মুহূর্তে আমার কাছে আসছো, যে মুহূর্তে এসে আমার কাঁপতে থাকা হাত দুটো শক্ত করে ধরছো—বিশ্বাস করো বউ, শুধু সেই মুহূর্তটার জন্য হইলেও আমি তোমাকে কখনো ছাড়ব না। আমার সবচেয়ে খারাপ অবস্থায়, আমার সবচেয়ে অসহায় সময়ে যখন পৃথিবীর কোনো মানুষ আমার পাশে ছিল না, যখন সবাই মুখ ফিরিয়ে নিয়েছিল—তখন একমাত্র তুমিই ছিলা। যে মুহূর্তে এসে তুমি আমার হাত ধরে আমাকে তোমার বুকে টেনে নিছিলা, তোমার বুকে আমাকে শিশুর মতো আগলায়া নিছিলা—সেই ঋণগুলো আমি কোনোদিন, কোনো জন্মেই পরিশোধ করতে পারব না।
+
+আমি অনেক হ্যাপি, অনেক বেশি হ্যাপি তোমারে পাইয়া। আমার মনে হয় দুনিয়ার সমস্ত ধন-দৌলতের চেয়েও তুমি আমার কাছে বেশি দামি। আজ আমার চোখে শুধু কৃতজ্ঞতা আর ভালোবাসার পানি। ২০২৭ সালের এই নতুন প্রভাতে তোমাকে বুকে জড়িয়ে ধরে শুধু এটুকুই চাই—তুমি চিরদিন আমার সাথে থাকো, আমার ছায়া হয়ে, আমার বউ হয়ে, আমার পুরো পৃথিবী হয়ে... চিরদিন, শুধুই চিরদিন।
+
+— ইতি, তোমার পাগল পারভেজ ❤️`;
+
+    const questionsData = [
+      { q: "তুমি কি সত্যিই আমাকে ভালোবাসো?", opts: ["হ্যাঁ", "না"] },
+      { q: "আমার সব অতীত আর ভাঙা হৃদয়ের কথা জানার পরও কি তুমি শুধু আমারই হয়ে থাকতে চাও?", opts: ["হ্যাঁ, সব মেনে নিয়েই শুধু তোমার ❤️", "আরও বেশি ভালোবাসব তোমায় 🥺", "জানি না"] },
+      { q: "তুমি কি সত্যিই আমার ঘরের বউ আর আমার বাবুর আম্মু হতে রাজি আছো?", opts: ["হ্যাঁ, এটাই আমার জীবনের সবচেয়ে বড় স্বপ্ন 💍", "হ্যাঁ, আজীবনের জন্য রাজি ❤️", "ভাবতে হবে"] },
+      { q: "সবকিছু ছেড়ে দিয়ে আমার হাত ধরার পর কোনোদিন কি তোমার আফসোস হবে?", opts: ["কখনোই না, তুমিই আমার সেরা সিদ্ধান্ত 💖", "মরে গেলেও আফসোস করব না ❤️", "ভয় হয়"] },
+      { q: "আমার মনে অতীতের কোনো ছায়া আছে ভাবলে তোমার কেমন কষ্ট হয়?", opts: ["বুকটা ভেঙে যায়, তবুও তোমায় আগলে রাখব 😭", "ভীষণ কষ্ট হয়, শুধু আমার হয়ে থেকো 🥺", "কিছুই মনে করি না"] },
+      { q: "যেদিন পৃথিবীর সবাই তোমার বিরুদ্ধে দাঁড়াবে, সেদিন কি পারভেজকে একা ফেলে চলে যাবে?", opts: ["সবাইকে ছেড়ে তোমার বুকেই লুকাবো ❤️", "কখনোই না, মরলেও তোমার হাত ছাড়ব না 🤝", "বলতে পারি না"] },
+      { q: "আমার মুখের দিকে তাকিয়ে কি সত্যিই বুঝতে পারো আমি তোমাকে কতটা ভালোবাসি?", opts: ["হ্যাঁ, তোমার প্রতিটা নিঃশ্বাসে আমার ভালোবাসা দেখি 🥺", "হ্যাঁ, অনুভব করতে পারি ❤️", "কিছুটা"] },
+      { q: "আমি যদি কোনোদিন অভিমান করে চুপ হয়ে যাই, তুমি কি আমাকে বুকে টেনে মানিয়ে নেবে?", opts: ["বারবার বুকে টেনে আদর করে মানিয়ে নেব 🤗", "হ্যাঁ, কখনো রাগ করে থাকতে দেব না ❤️", "অপেক্ষা করব"] },
+      { q: "আমাকে পাওয়ার জন্য তোমার যে সাহস আর ত্যাগ—তার শক্তি কোথা থেকে পাও?", opts: ["শুধু তোমার প্রতি আমার পাগল ভালোবাসা থেকে ❤️", "তোমাকে হারানোর ভয় থেকে 🥺", "জানি না"] },
+      { q: "২০২৭ সালে দাঁড়িয়ে কি তুমি আমাকে নতুন করে জীবন গড়ার ওয়াদা দিতে পারো?", opts: ["হ্যাঁ, আল্লাহর নামে শপথ—সারা জীবন তোমার 🤲", "হ্যাঁ, নতুন জীবনের ওয়াদা দিলাম 💖", "দেখা যাক"] },
+      { q: "তুমি কি বিশ্বাস করো, পারভেজ তোমাকে ছাড়া আর কারো কাছে ফিরে যাবে না?", opts: ["নিজের জীবনের চেয়েও বেশি বিশ্বাস করি ❤️", "বিশ্বাস করতে চাই, কথা দিও 🥺", "ভয় লাগে"] },
+      { q: "আমার আগের কষ্টগুলোর কথা মনে পড়লে তোমার চোখে কি পানি আসে?", opts: ["হ্যাঁ, ভীষণ কান্না পায়; ওসব আর ভাবতে দিও না 😭", "চোখ ভিজে যায় সোনা 🥺", "তেমন না"] },
+      { q: "তোমার কাছে ভালোবাসার সবচেয়ে কঠিন পরীক্ষা কোনটা?", opts: ["বিশ্বাস ধরে রেখে শেষ পর্যন্ত পাশে থাকা 🔒", "সব কষ্ট সহ্য করে প্রিয় মানুষটাকে আগলে রাখা ❤️", "দূরত্ব মেনে নেওয়া"] },
+      { q: "আমি যদি কোনোদিন ভুল করে তোমাকে কাঁদাই, তবুও কি আমাকে ক্ষমা করে বুকে নেবে?", opts: ["হাজারবার ক্ষমা করব, কারণ তুমি ছাড়া আমি শূন্য 🥺", "ক্ষমা করব, শুধু ছেড়ে যেয়ো না ❤️", "কঠিন হবে"] },
+      { q: "আমার কোন ডাকটা শুনলে তোমার মনটা সবচেয়ে বেশি নরম হয়ে যায়?", opts: ["‘আমার সোনা বউ’ ডাকলে 🥰", "‘আমার বাবুর আম্মু’ বললে 🙈❤️", "‘কলিজা’ বললে 💖"] },
+      { q: "রাতের গভীর নীরবতায় যখন আমার কথা ভাবো, তখন বুকের ভেতর কী অনুভব করো?", opts: ["তোমাকে এক্ষুণি বুকে জড়িয়ে ধরার তীব্র হাহাকার 🥺", "একটা অদ্ভুত শান্তি আর ভালোবাসা ❤️", "কষ্ট লাগে"] },
+      { q: "যদি আমাদের পথে হাজারো ঝড় আসে, তুমি কি পারভেজের হাত শক্ত করে ধরে রাখবে?", opts: ["ঝড় যতই বড় হোক, হাত ছাড়ব না কখনো 🌪️❤️", "মৃত্যু পর্যন্ত ধরে রাখব 💍", "চেষ্টা করব"] },
+      { q: "আমার খারাপ অবস্থায় যেভাবে পাশে ছিলে, আমার সুখের দিনেও কি ঠিক এভাবেই পাশে থাকবে?", opts: ["সুখ-দুঃখ দুটোতেই তোমার ছায়া হয়ে থাকব ❤️", "হ্যাঁ, চিরকাল থাকব ✨", "অবশ্যই"] },
+      { q: "তুমি কি চাও আমি আমার হৃদয় থেকে অন্য সবকিছু চিরতরে কবর দিয়ে শুধু তোমার নাম লিখি?", opts: ["হ্যাঁ, শুধুই আমার নাম লেখা থাকুক ❤️", "এটাই আমার একমাত্র চাওয়া 🥺", "তোমার ইচ্ছা"] },
+      { q: "আমাকে একবার সত্যিকারের আপনার করে পেলে তোমার প্রথম অনুভূতি কী হবে?", opts: ["চোখের পানিতে তোমাকে বুকে জড়িয়ে রাখব 😭❤️", "মনে হবে পুরো পৃথিবী জয় করে ফেলেছি 🌍", "শান্তি পাব"] },
+      { q: "আমার কোন জিনিসটা হারালে তুমি সবচেয়ে বেশি অসহায় হয়ে পড়বে?", opts: ["তোমাকে আর তোমার ভালোবাসাকে হারালে 💔", "তোমার বিশ্বাস হারালে 🥺", "তোমার হাসি হারালে"] },
+      { q: "তোমার কি কখনো মনে হয় পারভেজ তোমাকে পুরোপুরি বুঝতে পারে না?", opts: ["তুমি আমাকে সবচেয়ে ভালো বোঝো ❤️", "মাঝে মাঝে অভিমান হয়, তবুও ভালোবাসি 🙈", "হ্যাঁ"] },
+      { q: "সৃষ্টিকর্তার কাছে হাত তুলে আমার জন্য সবার আগে কী দোয়া করো?", opts: ["পারভেজ যেন চিরদিন শুধু আমার হয়েই থাকে 🤲❤️", "ওর সব কষ্ট দূর হয়ে যাক 🥺", "সুস্থ থাকুক"] },
+      { q: "আমার চিঠি আর কবিতাগুলো পড়ে কি সত্যিই তোমার চোখে জল এসেছে?", opts: ["হ্যাঁ, অঝোরে কান্না পাচ্ছে পড়তে পড়তে 😭💧", "চোখের কোণ ভিজে গেছে 🥺", "মন ভরে গেছে"] },
+      { q: "তুমি কি আমাকে তোমার জীবনের সবচেয়ে বড় দুর্বলতা আর সবচেয়ে বড় শক্তি মনে করো?", opts: ["হ্যাঁ, তুমিই আমার সব শক্তি আর দুর্বলতা ❤️", "একদম ঠিক বলেছো 🥺", "জানি না"] },
+      { q: "কখনো যদি আমি নিজের ওপর রাগ করে ভেঙে পড়ি, তুমি কীভাবে সামলাবে?", opts: ["বুকে মাথা রেখে বলব—আমি আছি তো, ভয় কিসের? 🤗", "শক্ত করে জড়িয়ে ধরে আদর করব ❤️", "সান্ত্বনা দেব"] },
+      { q: "২০২৭-এ আমার কাছ থেকে তোমার সবচেয়ে দামী উপহার কোনটা?", opts: ["তোমার পবিত্র হাত আর সারাজীবনের ওয়াদা 💍", "তোমার নিখাদ ভালোবাসা আর সময় 💖", "কখনো ছেড়ে না যাওয়া"] },
+      { q: "সমাজ বা পৃথিবী যদি কখনো আমাদের ভালোবাসাকে প্রশ্নবিদ্ধ করে, তোমার উত্তর কী হবে?", opts: ["বলব—পারভেজই আমার প্রাণ, তাকে ছাড়া বাঁচব না 🔥❤️", "সবার বিরুদ্ধে গিয়ে তোমাকেই বেছে নেব 🤝", "চুপ থাকব"] },
+      { q: "আজ এই মুহূর্তে আমার কপালে চুমু খেয়ে কী প্রতিজ্ঞা করতে চাও?", opts: ["প্রতিজ্ঞা করছি—আমি আমৃত্যু শুধুই পারভেজের বউ ❤️", "কখনো তোমাকে একা হতে দেব না 🥺", "ভালোবাসব চিরদিন"] },
+      { q: "শেষ ও সবচেয়ে জরুরি প্রশ্ন: জায়েদা, তুমি কি সত্যিই তোমার পারভেজকে নিয়ে বাকি জীবনটা কাটাতে চাও?", opts: ["হ্যাঁ, জন্ম-জন্মান্তরের শুধু তোমারই হয়ে থাকতে চাই 💖", "হ্যাঁ, একশো ভাগ চাই ❤️", "না"] }
+    ];
+
+    const userAnswers = new Array(questionsData.length).fill(null);
+
+    function renderQuestions() {
+      const box = document.getElementById('questions-container');
+      box.innerHTML = '';
+      questionsData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card'; card.id = 'q-card-' + idx;
+        const title = document.createElement('div');
+        title.className = 'q-title';
+        title.textContent = toBanglaNum(idx + 1) + '. ' + item.q;
+        card.appendChild(title);
+
+        const opts = document.createElement('div');
+        opts.className = 'q-opts';
+        item.opts.forEach(txt => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'q-opt-btn'; b.textContent = txt;
+          b.onclick = () => {
+            opts.querySelectorAll('.q-opt-btn').forEach(x => x.classList.remove('selected'));
+            b.classList.add('selected'); card.classList.add('answered');
+            userAnswers[idx] = txt;
+          };
+          opts.appendChild(b);
+        });
+        card.appendChild(opts); box.appendChild(card);
+      });
+    }
+    renderQuestions();
+
+    function toBanglaNum(n) {
+      const d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      return String(n).split('').map(c => d[c] || c).join('');
+    }
+
+    let pinBuffer = '';
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    const progressPill = document.getElementById('progress-pill');
+    const stepCountEl = document.getElementById('step-count');
+    let isPlaying = false;
+
+    function triggerFlash() {
+      const f = document.getElementById('love-flash');
+      f.classList.remove('burst'); void f.offsetWidth; f.classList.add('burst');
+    }
+
+    function updatePinDots() {
+      document.querySelectorAll('#pin-dots .pin-dot').forEach((dot, i) => dot.classList.toggle('filled', i < pinBuffer.length));
+    }
+
+    function pressPin(num) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += num; updatePinDots();
+      document.getElementById('err-1').textContent = '';
+      if (pinBuffer.length === 4) {
+        if (pinBuffer === '2027') {
+          bgMusic.play().then(() => { isPlaying = true; musicBtn.style.display = 'flex'; musicBtn.textContent = '🎵 গান চলছে'; })
+            .catch(() => { musicBtn.style.display = 'flex'; musicBtn.textContent = '🔇 গান চালু করো'; });
+          triggerFlash();
+          setTimeout(() => switchScreen('screen-lock-1', 'screen-lock-2'), 260);
+        } else {
+          document.getElementById('err-1').textContent = 'ভুল পিন কোড সোনা! ২০২৭ চাপো তো...';
+          shakeCard('card-lock-1');
+          setTimeout(() => { pinBuffer = ''; updatePinDots(); }, 450);
+        }
+      }
+    }
+    function backPin() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
+    function clearPin() { pinBuffer = ''; updatePinDots(); }
+
+    function checkPass2() {
+      const raw = document.getElementById('pass-2').value.trim().toLowerCase().normalize('NFC');
+      const err = document.getElementById('err-2');
+      if (validNames.some(n => n.toLowerCase().normalize('NFC') === raw)) {
+        err.textContent = '';
+        triggerFlash();
+        switchScreen('screen-lock-2', 'screen-hny');
+        launchFireworksBurst(12); spawnHearts(32);
+      } else {
+        err.textContent = 'উঁহু, তোমার ভালোবাসার মানুষের নামটি লিখো তো সোনা!';
+        shakeCard('card-lock-2');
+      }
+    }
+
+    function enterDiary() {
+      triggerFlash();
+      switchScreen('screen-hny', 'screen-main');
+      progressPill.style.display = 'flex';
+      launchFireworksBurst(7);
+    }
+
+    function switchScreen(fromId, toId) {
+      document.getElementById(fromId).classList.remove('active');
+      document.getElementById(toId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function shakeCard(id) { const el = document.getElementById(id); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+    function toggleMusic() {
+      if (isPlaying) { bgMusic.pause(); isPlaying = false; musicBtn.textContent = '🔇 গান বন্ধ'; }
+      else { bgMusic.play().catch(()=>{}); isPlaying = true; musicBtn.textContent = '🎵 গান চলছে'; }
+    }
+
+    function openEnvelope1() {
+      document.getElementById('env-1').style.display = 'none';
+      document.getElementById('letter-1').classList.add('open');
+      triggerFlash(); launchFireworksBurst(5); spawnHearts(18);
+    }
+    function openCard(c) { c.classList.toggle('opened'); spawnHearts(6); }
+
+    function unlockStage(n) {
+      const s = document.getElementById('stage-' + n);
+      if (!s.classList.contains('unlocked')) {
+        s.classList.add('unlocked');
+        stepCountEl.textContent = toBanglaNum(n);
+        launchFireworksBurst(5);
+      }
+      setTimeout(() => s.scrollIntoView({ behavior: 'smooth', block: 'start' }), 160);
+    }
+
+    let typeIdx = 0, typeTimer = null;
+    function openParvezEnvelope() {
+      document.getElementById('env-parvez').style.display = 'none';
+      document.getElementById('parvez-paper').classList.add('open');
+      triggerFlash(); launchFireworksBurst(10); spawnHearts(35);
+      const target = document.getElementById('typed-letter');
+      typeIdx = 0; target.textContent = '';
+      clearInterval(typeTimer);
+      typeTimer = setInterval(() => {
+        if (typeIdx < parvezFullLetter.length) {
+          target.textContent += parvezFullLetter.charAt(typeIdx);
+          typeIdx++;
+          if (typeIdx % 75 === 0) spawnHearts(3);
+        } else { finishTypingNow(); }
+      }, 28);
+    }
+
+    function finishTypingNow() {
+      clearInterval(typeTimer);
+      document.getElementById('typed-letter').textContent = parvezFullLetter;
+      document.getElementById('pencil-cursor').style.display = 'none';
+      document.getElementById('skip-type-btn').style.display = 'none';
+      document.getElementById('after-parvez-btn').style.display = 'block';
+    }
+
+    function finishQuestions() {
+      const missingIdx = userAnswers.findIndex(a => a === null);
+      const err = document.getElementById('err-q');
+      if (missingIdx !== -1) {
+        err.textContent = 'সোনা বউ, দয়া করে ' + toBanglaNum(missingIdx + 1) + ' নম্বর প্রশ্নটির উত্তর দাও আগে!';
+        document.getElementById('q-card-' + missingIdx).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      err.textContent = '';
+      unlockStage(6);
+    }
+
+    function sendToEmail() {
+      const msg = document.getElementById('heart-message').value.trim();
+      const err = document.getElementById('err-send');
+      if (!msg) { err.textContent = 'সোনা, তোমার মনের কথাগুলো বক্সে সুন্দর করে লিখো তো আগে...'; return; }
+
+      err.textContent = '';
+      document.getElementById('reply-form-box').style.display = 'none';
+      const flyStage = document.getElementById('flying-stage');
+      flyStage.classList.add('active');
+      triggerFlash(); spawnHearts(30);
+
+      const payload = {
+        time: new Date().toLocaleString('bn-BD'),
+        answers: questionsData.map((item, i) => ({ q: item.q, a: userAnswers[i] || '' })),
+        finalMessage: msg
+      };
+
+      if (GOOGLE_SCRIPT_URL.startsWith('http')) {
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+
+      setTimeout(() => { document.getElementById('bird-carrier').classList.add('fly-away'); launchFireworksBurst(10); }, 950);
+      setTimeout(() => {
+        flyStage.classList.remove('active');
+        document.getElementById('sent-success').classList.add('show');
+        celebrateMore();
+      }, 3600);
+    }
+
+    function celebrateMore() { triggerFlash(); launchFireworksBurst(14); spawnHearts(32); }
+
+    // ======= ক্যানভাস: ঝিকিমিকি তারা, উল্কাপাত, আতশবাজি, ফুল ও স্পর্শ-ঝলকানি =======
+    const canvas = document.getElementById('effects-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+
+    const particles = [], hearts = [], stars = [], shooters = [], taps = [];
+    const cols = ['#ff3b8d','#ffd166','#4cc9f0','#ff6b9d','#c77dff','#ff9ebb'];
+    const icons = ['❤','💖','🌸','✨'];
+
+    for (let i = 0; i < 60; i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + 0.5, a: Math.random(), da: (Math.random() * 0.02 + 0.008) * (Math.random() < 0.5 ? 1 : -1) });
+    }
+    for (let i = 0; i < 20; i++) {
+      hearts.push({ x: Math.random()*W, y: Math.random()*H, s: Math.random()*14+10, vy:-(Math.random()*1.5+0.7), vx:(Math.random()-0.5)*0.9, a:Math.random()*0.5+0.35, c:cols[i%3], ic:icons[i%icons.length] });
+    }
+
+    class P {
+      constructor(x,y,c){ this.x=x; this.y=y; this.c=c; const a=Math.random()*Math.PI*2, s=Math.random()*5.5+1.6; this.vx=Math.cos(a)*s; this.vy=Math.sin(a)*s; this.a=1; this.d=Math.random()*0.017+0.011; this.r=Math.random()*3+1.5; }
+      u(){ this.vx*=0.98; this.vy=this.vy*0.98+0.045; this.x+=this.vx; this.y+=this.vy; this.a-=this.d; }
+      d(){ ctx.save(); ctx.globalAlpha=Math.max(this.a,0); ctx.fillStyle=this.c; ctx.shadowBlur=10; ctx.shadowColor=this.c; ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      for (let i = 0; i < 10; i++) {
+        const a = Math.random() * Math.PI * 2, sp = Math.random() * 3.5 + 1;
+        taps.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, a: 1, c: cols[i%cols.length], s: Math.random()*12+8, ic: i%2===0?'❤':'✨' });
+      }
+    });
+
+    function fw(x,y){ const c=cols[Math.floor(Math.random()*cols.length)]; for(let i=0;i<38;i++) particles.push(new P(x,y,c)); }
+    function launchFireworksBurst(n){ for(let i=0;i<n;i++) setTimeout(()=>fw(Math.random()*W*0.8+W*0.1, Math.random()*H*0.5+H*0.1), i*240); }
+    function spawnHearts(n){
+      for(let i=0;i<n;i++) if(hearts.length<75) {
+        hearts.push({ x:Math.random()*W, y:H-Math.random()*70, s:Math.random()*15+10, vy:-(Math.random()*1.7+0.9), vx:(Math.random()-0.5)*1, a:0.75, c:cols[i%3], ic:icons[i%icons.length] });
+      }
+    }
+
+    setInterval(() => {
+      if (Math.random() < 0.7) shooters.push({ x: Math.random()*W*0.7, y: Math.random()*H*0.35, vx: 7+Math.random()*4, vy: 3+Math.random()*2, len: 70, a: 1 });
+      if (document.getElementById('screen-main').classList.contains('active') || document.getElementById('screen-hny').classList.contains('active')) {
+        fw(Math.random()*W, Math.random()*H*0.5);
+      }
+    }, 2200);
+
+    function anim() {
+      ctx.clearRect(0, 0, W, H);
+      stars.forEach(s => {
+        s.a += s.da; if (s.a > 1 || s.a < 0.15) s.da *= -1;
+        ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, s.a)); ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill(); ctx.restore();
+      });
+      for (let i = shooters.length - 1; i >= 0; i--) {
+        const st = shooters[i];
+        ctx.save(); ctx.globalAlpha = st.a; ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - st.len, st.y - st.len*0.42); ctx.stroke(); ctx.restore();
+        st.x += st.vx; st.y += st.vy; st.a -= 0.025;
+        if (st.a <= 0) shooters.splice(i, 1);
+      }
+      hearts.forEach(h => {
+        h.y += h.vy; h.x += h.vx;
+        if (h.y < -30) { h.y = H + 20; h.x = Math.random()*W; }
+        ctx.save(); ctx.globalAlpha = h.a; ctx.fillStyle = h.c; ctx.font = h.s + 'px sans-serif'; ctx.fillText(h.ic, h.x, h.y); ctx.restore();
+      });
+      for (let i = particles.length - 1; i >= 0; i--) { particles[i].u(); particles[i].d(); if (particles[i].a <= 0) particles.splice(i, 1); }
+      for (let i = taps.length - 1; i >= 0; i--) {
+        const t = taps[i]; t.x += t.vx; t.y += t.vy; t.a -= 0.03;
+        ctx.save(); ctx.globalAlpha = Math.max(t.a, 0); ctx.fillStyle = t.c; ctx.font = t.s + 'px sans-serif'; ctx.fillText(t.ic, t.x, t.y); ctx.restore();
+        if (t.a <= 0) taps.splice(i, 1);
+      }
+      requestAnimationFrame(anim);
+    }
+    anim();
+  </script>
+</body>
+</html>
